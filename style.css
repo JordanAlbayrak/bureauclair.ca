@@ -68,6 +68,13 @@ body{background:#fff;font-size:11pt}
 a{color:#000}
 a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
 }
+.nl fieldset{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:1rem 1.2rem;margin:0}
+.nl legend{font-weight:600;padding:0 .3rem}
+.nl input[type=email]{width:100%;max-width:26rem;font:inherit;padding:.55rem .7rem;border:1px solid #767d84;border-radius:6px;background:#fff;color:var(--ink)}
+.nl .consent{display:flex;gap:.6rem;align-items:flex-start}
+.nl .consent input{margin-top:.3rem;width:1.15rem;height:1.15rem;flex:none}
+.nl button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
+.nl fieldset[disabled]{opacity:.6}
 .tbl{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--card)}
 .tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
 .tbl thead th{background:var(--soft)}
