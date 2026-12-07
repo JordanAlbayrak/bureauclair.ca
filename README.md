@@ -15,6 +15,7 @@ French is the main language (root); English mirrors live under `/en/`.
 | `/confidentialite/` | `/en/privacy/` |
 | `/conditions/` | `/en/terms/` |
 | `/avis/` | `/en/notice/` |
+| `/outils/loi-25/` (free Law 25 self-check) | `/en/tools/law-25/` |
 | `/articles/` and `/articles/premiere-annee-travailleur-autonome/` | `/en/articles/` and `/en/articles/first-year-sole-proprietor/` |
 
 Also: `robots.txt`, `sitemap.xml`. All internal links are relative. Each page has `lang`, canonical, hreflang (fr, en, x-default), a skip link and a visible language switch.
@@ -44,3 +45,7 @@ quebec.ca (sole proprietorship registration), registreentreprises.gouv.qc.ca, re
 - Payhip price and tax line: page says "taxes applicables affichées au paiement" (Payhip collects GST/HST; QST not yet). Recheck at launch.
 - Publication: GitHub repo, Pages, DNS for www.bureauclair.ca (Level 4, not done). QA review (qa-reviewer) not yet done.
 - Add more articles (board plan: 5); each needs verified citations and a revision date.
+
+## Law 25 self-check (added 2026-12-07)
+
+Content, 18 questions and inline script live in `../law25_tool.py` (imported by `site_gen.py`; rerun the generator to rebuild both pages, product cards, home cards, sitemap and style.css). Pure scoring function `compute()` is testable in node (script exports it when `window` is undefined). No network, storage or cookies. Sources verified 2026-12-06: CAI pages and PDFs (HTTP 200); legisquebec P-39.1 URL confirmed by search only (returns 403 to scripts). Article numbers (3.1, 3.2, 3.3, 3.5, 3.8, 8, 17, 18.3, 23) come from the Act as recalled and from search results: a Quebec lawyer must confirm them before relying on them (CRO condition C2).
