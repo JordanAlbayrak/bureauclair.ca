@@ -68,3 +68,8 @@ body{background:#fff;font-size:11pt}
 a{color:#000}
 a[href^="http"]:after{content:" (" attr(href) ")";font-size:9pt;word-break:break-all}
 }
+.tbl{border-collapse:collapse;width:100%;margin:1rem 0;background:var(--card)}
+.tbl th,.tbl td{border:1px solid var(--line);padding:.5rem .6rem;text-align:left;vertical-align:top}
+.tbl thead th{background:var(--soft)}
+@media (min-width:40rem){.tbl td:first-child{white-space:nowrap}}
+@media (max-width:30rem){.tbl{font-size:.92rem}.tbl th,.tbl td{padding:.4rem}}
