@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dates d'avis et estimation de hausse de loyer (Québec) | Bureau Clair</title>
+<meta name="description" content="Outil gratuit pour les propriétaires du Québec : la fenêtre d'avis de modification du bail et une estimation de la hausse selon la méthode du TAL. Rien n'est envoyé par l'outil.">
+<link rel="canonical" href="https://www.bureauclair.ca/outils/proprietaire/">
+<link rel="alternate" hreflang="fr" href="https://www.bureauclair.ca/outils/proprietaire/">
+<link rel="alternate" hreflang="en" href="https://www.bureauclair.ca/en/tools/landlord/">
+<link rel="alternate" hreflang="x-default" href="https://www.bureauclair.ca/outils/proprietaire/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bureau Clair">
+<meta property="og:title" content="Dates d'avis et estimation de hausse de loyer (Québec) | Bureau Clair">
+<meta property="og:description" content="Outil gratuit pour les propriétaires du Québec : la fenêtre d'avis de modification du bail et une estimation de la hausse selon la méthode du TAL. Rien n'est envoyé par l'outil.">
+<meta property="og:url" content="https://www.bureauclair.ca/outils/proprietaire/">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:image" content="https://www.bureauclair.ca/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../style.css">
+<link rel="icon" href="../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../apple-touch-icon.png">
+</head>
+<body class="p-landlord">
+<a class="skip" href="#contenu">Aller au contenu</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8" fill="#0b3a39"/><g fill="#e4f1ec"><rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2"/><rect x="6.5" y="17" width="8.5" height="8.5" rx="2"/><rect x="17" y="17" width="8.5" height="8.5" rx="2"/></g><circle cx="21.25" cy="10.75" r="4.6" fill="#f4b740"/></svg><span>Bureau Clair</span></a>
+<nav class="main" aria-label="Navigation principale"><ul><li><a href="../../produits/">Produits</a></li><li><a href="../../articles/">Articles</a></li><li><a href="../../a-propos/">À propos</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<a class="lang" href="../../en/tools/landlord/" hreflang="en" lang="en"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5Z"/></svg><span>English</span></a>
+</div></header>
+<main id="contenu">
+<div class="page-head"><div class="wrap narrow">
+<p class="kicker">Outil gratuit</p><h1>Dates d'avis et estimation de hausse de loyer</h1>
+</div></div>
+<div class="wrap narrow content prose"><p class="lead">Pour les propriétaires qui gèrent eux-mêmes leurs logements : trouvez la période où le locataire doit recevoir l&#x27;avis de modification du bail, puis estimez la hausse selon la méthode du Tribunal administratif du logement (TAL) en vigueur pour les avis donnés depuis le 1er janvier 2026.</p>
+<div class="notice" role="note"><h2>À lire avant d&#x27;utiliser l&#x27;outil</h2><p>Outil d&#x27;information, pas un avis juridique. Le TAL décide du loyer en cas de désaccord : le résultat est une estimation seulement. Comparez avec l&#x27;outil de calcul du TAL, sur son site. Les cas particuliers ne sont pas couverts par cet outil : chambre, logement à loyer modique, coopérative, immeuble de moins de 5 ans (dans ces deux derniers cas, un refus du locataire l&#x27;oblige à quitter, selon Éducaloi).</p><p><strong>Règles et chiffres revus le 2026-12-08 d&#x27;après Québec.ca, le règlement publié à la Gazette officielle et Éducaloi.</strong></p></div>
+<div class="note priv"><p>Les montants et les dates que vous entrez ne sont ni envoyés ni enregistrés par Bureau Clair : le calcul se fait dans votre navigateur. Comme pour toute page web, l&#x27;hébergeur peut consigner la visite (adresse IP, date). N&#x27;entrez aucun renseignement sur vos locataires.</p></div>
+<p class="nojs">JavaScript est désactivé : l&#x27;outil a besoin de JavaScript pour calculer. Les règles et les sources sont expliquées plus bas.</p>
+<form id="landlord" class="jsonly" autocomplete="off" onsubmit="return false">
+<h2>1. Votre bail</h2>
+<fieldset class="q"><legend>Type de bail</legend><div class="opts"><label><input type="radio" name="kind" value="fixed" checked> Durée fixe (par exemple du 1er juillet au 30 juin)</label><label><input type="radio" name="kind" value="ind"> Durée indéterminée</label></div></fieldset>
+<p class="fld" id="f-start"><label for="start">Début du bail</label><input id="start" name="start" type="date" autocomplete="off"></p>
+<p class="fld" id="f-end"><label for="end">Fin du bail</label><input id="end" name="end" type="date" autocomplete="off"></p>
+<p class="fld" id="f-chg"><label for="chg">Date prévue de la modification</label><input id="chg" name="chg" type="date" autocomplete="off"></p>
+<p class="actions"><button type="button" class="btn" id="go-dates">Trouver la fenêtre d&#x27;avis</button></p>
+<div id="out-dates" class="results" tabindex="-1" aria-live="polite"></div>
+<h2>2. Estimation de la hausse (facultatif)</h2><p class="muted">Montants annuels de l&#x27;immeuble. Laissez vide ce qui ne s&#x27;applique pas.</p>
+<p class="fld" id="f-rent"><label for="rent">Loyer mensuel actuel du logement</label><input id="rent" name="rent" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-total"><label for="total">Total des loyers mensuels de l&#x27;immeuble, logements vides, occupés par vous et locaux commerciaux compris (vide si un seul logement)</label><input id="total" name="total" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-other"><label for="other">Autres revenus annuels de l&#x27;immeuble (stationnement, buanderie; facultatif)</label><input id="other" name="other" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-svc"><label for="svc">Partie du loyer pour services à la personne (résidence pour aînés seulement)</label><input id="svc" name="svc" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-muno"><label for="muno">Taxes municipales, année précédente</label><input id="muno" name="muno" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-munn"><label for="munn">Taxes municipales, année courante</label><input id="munn" name="munn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-scho"><label for="scho">Taxes scolaires, année précédente</label><input id="scho" name="scho" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-schn"><label for="schn">Taxes scolaires, année courante</label><input id="schn" name="schn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-inso"><label for="inso">Assurances de l&#x27;immeuble, année précédente</label><input id="inso" name="inso" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-insn"><label for="insn">Assurances de l&#x27;immeuble, année courante</label><input id="insn" name="insn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-works"><label for="works">Travaux majeurs pour tout l&#x27;immeuble (coût après déduction des aides publiques)</label><input id="works" name="works" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-uworks"><label for="uworks">Travaux majeurs pour ce logement seulement (après aides)</label><input id="uworks" name="uworks" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="actions"><button type="button" class="btn" id="go-est">Estimer la hausse</button></p>
+<div id="out-est" class="results" tabindex="-1" aria-live="polite"></div>
+</form>
+<h2>Comment le calcul fonctionne</h2><ul class="list" role="list"><li>Fenêtre d&#x27;avis (réception par le locataire) : bail de 12 mois ou plus, au moins 3 mois et au plus 6 mois avant la fin; moins de 12 mois, au moins 1 mois et au plus 2 mois avant la fin; durée indéterminée, au moins 1 mois et au plus 2 mois avant la modification. Quand le calcul des mois peut varier d&#x27;un jour, l&#x27;outil retient la période la plus étroite.</li><li>Le locataire a un mois après la réception de l&#x27;avis pour accepter, refuser par écrit ou annoncer son départ; son silence vaut acceptation. Après un refus, le propriétaire a un mois pour s&#x27;adresser au TAL.</li><li>L&#x27;avis doit être écrit, indiquer le nouveau loyer et les autres conditions, et contenir le texte prévu sur les choix du locataire et son délai d&#x27;un mois. Utilisez le modèle d&#x27;avis du TAL.</li><li>Estimation : pourcentage de base sur le loyer (hors services à la personne), taux distinct pour les services à la personne, pour les taxes municipales, les taxes scolaires et les assurances, chacune séparément : une hausse compte seulement pour la partie qui dépasse le pourcentage de base, une baisse compte en entier et réduit le loyer (comme l&#x27;outil de calcul du TAL), et 5 % par année du coût des travaux majeurs après déduction des aides publiques. La part du logement suit son loyer dans le total de l&#x27;immeuble (les autres revenus comptent seulement pour les assurances, comme dans l&#x27;outil du TAL). Le nouveau loyer est arrondi au dollar, comme dans l&#x27;outil du TAL. Pour un bail à durée indéterminée, confirmez avec le TAL la période de pourcentages qui s&#x27;applique.</li></ul>
+<h2>Sources</h2><p class="muted src"><a href="https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053" rel="noopener noreferrer">Québec.ca : le calcul de l&#x27;ajustement des loyers en 2026</a> | <a href="https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2025F/86904.pdf" rel="noopener noreferrer">Règlement modifiant le Règlement sur les critères de fixation de loyer, Gazette officielle du Québec, 17 décembre 2025 (PDF)</a> | <a href="https://www.quebec.ca/nouvelles/actualites/details/pourcentages-applicables-2026-quelques-precisions-importantes-68210" rel="noopener noreferrer">Québec.ca : pourcentages applicables 2026, quelques précisions</a> | <a href="https://cdn-contenu.quebec.ca/cdn-contenu/gouvernement/MCE/dossiers-soumis-conseil-ministres/25-26/2025-0143_air.pdf" rel="noopener noreferrer">Analyse d&#x27;impact réglementaire (version projet de juillet 2025, PDF)</a> | <a href="https://educaloi.qc.ca/capsules/le-renouvellement-de-bail-et-la-hausse-de-loyer" rel="noopener noreferrer">Éducaloi : le renouvellement de bail et la hausse de loyer</a> | <a href="https://educaloi.qc.ca/actualites-juridiques/augmentation-de-loyer-que-faut-il-verifier/" rel="noopener noreferrer">Éducaloi : augmentation de loyer, que faut-il vérifier?</a> | <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991" rel="noopener noreferrer">Code civil du Québec (art. 1942 à 1947), LégisQuébec</a> | <a href="https://www.tal.gouv.qc.ca/fr/calcul-pour-l-augmentation-de-loyer" rel="noopener noreferrer">Tribunal administratif du logement : outil de calcul 2026</a> | <a href="https://www.tal.gouv.qc.ca/fr/modeles-d-avis" rel="noopener noreferrer">Tribunal administratif du logement : modèles d&#x27;avis</a></p>
+<h2>Pour toute l&#x27;année du propriétaire</h2><p>Notre classeur Excel du propriétaire, prévu pour janvier 2027, réunira ces dates, l&#x27;estimation, le registre des loyers, les dépenses par ligne du T776 et la liste de contrôle du relevé 31, dans un fichier qui reste sur votre ordinateur.</p>
+<p><a href="application/">Voir l&#x27;application du propriétaire en préparation, avec une démo</a></p>
+<p><a href="../../produits/">Retour aux produits</a></p>
+<script>
+function bcD(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function bcS(d){return d.toISOString().slice(0,10);}
+function bcAddDays(d,n){return new Date(d.getTime()+n*86400000);}
+function bcEdate(d,n){var y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();
+ var ty=y+Math.floor(m/12),tm=((m%12)+12)%12,last=new Date(Date.UTC(ty,tm+1,0)).getUTCDate();
+ return new Date(Date.UTC(ty,tm,Math.min(day,last)));}
+function bcCase(kind,start,end){ // kind: "fixed" or "ind"
+ if(kind==="ind")return "ind";
+ if(!start||!end)return null;var s=bcD(start),e=bcD(end);if(e<s)return null;
+ return bcAddDays(bcEdate(s,12),-1)<=e?"12":"lt12";}
+function bcWindow(P,c,takes){ // takes = day the change takes effect
+ var mm=P.months[c],t=bcD(takes),e=bcAddDays(t,-1);
+ var a=bcEdate(e,-mm[0]),b=bcEdate(t,-mm[0]);var lo=a>b?a:b;
+ var x=bcEdate(e,-mm[1]),y=bcAddDays(bcEdate(t,-mm[1]),-1);var hi=x<y?x:y;
+ return {from:bcS(lo),by:bcS(hi)};}
+function bcInPeriod(P,takes){return takes>=P.pstart&&takes<=P.pend;}
+function bcR2(v){return (v<0?-1:1)*Math.round((Math.abs(v)+1e-9)*100)/100;}
+function bcLine(P,o,n){return n<o?n-o:Math.max(0,n-o*(1+P.base));} // a drop counts in full; a rise counts above the base only
+function bcEstimate(P,i){ // i: rent, svc, share (taxes, works), shareIns (insurance), mun/school/ins Old+New, works, unitWorks
+ var base=bcR2((i.rent-i.svc)*P.base),svc=bcR2(i.svc*P.svc);
+ var mun=bcR2(bcLine(P,i.munOld,i.munNew)*i.share/12),sch=bcR2(bcLine(P,i.schOld,i.schNew)*i.share/12);
+ var ins=bcR2(bcLine(P,i.insOld,i.insNew)*i.shareIns/12);
+ var wk=bcR2(i.works*i.share*P.works/12)+bcR2(i.unitWorks*P.works/12);
+ var inc=bcR2(base+svc+mun+sch+ins+wk),newRent=Math.round(i.rent+inc);
+ return {base:base,svc:svc,mun:mun,sch:sch,ins:ins,works:bcR2(wk),inc:inc,newRent:newRent,pct:i.rent>0?(newRent-i.rent)/i.rent:0};}
+
+(function(){
+var P={"base":0.031,"svc":0.067,"works":0.05,"pstart":"2026-04-02","pend":"2027-04-01","confirmed":false,"months":{"12":[6,3],"lt12":[2,1],"ind":[2,1]},"answer":1,"tal":1},L={"locale":"fr-CA","dec":",","datesMissing":"Entrez les dates du bail (la fin doit suivre le début), ou la date prévue de la modification pour un bail à durée indéterminée.","rentMissing":"Entrez le loyer mensuel actuel.","casePrefix":"Bail :","cases":{"12":"12 mois ou plus","lt12":"moins de 12 mois","ind":"durée indéterminée"},"from":"Le locataire devrait avoir reçu l'avis entre le","to":"et le","today":"Aujourd'hui :","early":"trop tôt","open":"la fenêtre est ouverte","passed":"la fenêtre est passée (vérifiez auprès du TAL ce que cela change pour vous)","cautious":"Fenêtre prudente : l'avis écrit devrait être reçu par le locataire dans cette période. Prévoyez le délai de livraison, n'attendez pas la dernière date et gardez une preuve de la date de réception.","answer":"Le locataire a un mois après la réception pour accepter, refuser par écrit ou annoncer son départ; son silence vaut acceptation (selon Éducaloi).","content":"L'avis doit être écrit, indiquer le nouveau loyer et les autres conditions, et contenir le texte prévu sur les choix du locataire (modèle d'avis du TAL). Un avis donné hors délai n'est pas toujours sans effet, mais le risque est pour vous : renseignez-vous auprès du TAL ou d'un avocat ou d'une avocate.","refusal":"S'il refuse, vous avez un mois après la réception du refus pour vous adresser au TAL; sinon le bail se renouvelle aux mêmes conditions (selon Éducaloi).","outside":"La modification prend effet le {d}. Cet outil n'a pas encore les pourcentages pour cette période (ceux qu'il connaît visent les baux débutant du {a} au {b}). En 2026, le TAL les a publiés le 19 janvier : consultez son site avant d'envoyer un avis, car l'avis doit indiquer le nouveau loyer.","estOnly":"ESTIMATION SEULEMENT, LE TRIBUNAL DÉCIDE.","unconfirmed":"Pourcentages publiés par le TAL le 19 janvier 2026 pour les baux débutant du 2 avril 2026 au 1er avril 2027.","lBase":"Pourcentage de base","lSvc":"Services à la personne","lMun":"Taxes municipales","lSch":"Taxes scolaires","lIns":"Assurances","drop":"Le résultat est une baisse : vérifiez vos montants avec l'outil de calcul du TAL.","lWorks":"Travaux majeurs","lInc":"Variation mensuelle estimée","lNew":"Nouveau loyer estimé (arrondi au dollar)","shareNote":"Part du logement dans l'immeuble : {s} % (selon les loyers)."};document.documentElement.className+=' js';
+function $(id){return document.getElementById(id);}
+function num(id){var v=($(id).value||'').replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isFinite(n)&&n>=0?n:0;}
+function money(n){return n.toLocaleString(L.locale,{style:'currency',currency:'CAD'});}
+function fmtD(s){var d=bcD(s),t=d.toLocaleDateString(L.locale,{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});return L.locale.slice(0,2)==='fr'?t.replace(/^1 /,'1er '):t;}
+function today(){var n=new Date();return bcS(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function kind(){return document.querySelector('input[name=kind]:checked').value;}
+function sync(){var k=kind();$('f-end').hidden=k!=='fixed';$('f-start').hidden=k!=='fixed';$('f-chg').hidden=k!=='ind';}
+function takesEffect(){var k=kind();
+ if(k==='ind'){var c=$('chg').value;return c?{c:'ind',t:c}:null;}
+ var s=$('start').value,e=$('end').value,c=bcCase('fixed',s,e);if(!c)return null;
+ return {c:c,t:bcS(bcAddDays(bcD(e),1))};}
+function dates(){var out=$('out-dates'),te=takesEffect();
+ if(!te){out.innerHTML='<p class="warn">'+esc(L.datesMissing)+'<\/p>';out.focus();return;}
+ var w=bcWindow(P,te.c,te.t),t=today(),st=t<w.from?L.early:(t<=w.by?L.open:L.passed);
+ out.innerHTML='<h3>'+esc(L.casePrefix)+' '+esc(L.cases[te.c])+'<\/h3>'+
+  '<p class="big">'+esc(L.from)+' <strong>'+fmtD(w.from)+'<\/strong> '+esc(L.to)+' <strong>'+fmtD(w.by)+'<\/strong><\/p>'+
+  '<p>'+esc(L.today)+' <strong>'+esc(st)+'<\/strong><\/p>'+
+  '<ul class="list" role="list"><li>'+esc(L.cautious)+'<\/li><li>'+esc(L.answer)+'<\/li><li>'+esc(L.refusal)+'<\/li><li>'+esc(L.content)+'<\/li><\/ul>';
+ out.focus();}
+function estimate(){var out=$('out-est'),te=takesEffect();
+ var rent=num('rent');if(!rent){out.innerHTML='<p class="warn">'+esc(L.rentMissing)+'<\/p>';out.focus();return;}
+ if(!te){out.innerHTML='<p class="warn">'+esc(L.datesMissing)+'<\/p>';out.focus();return;}
+ if(!bcInPeriod(P,te.t)){out.innerHTML='<p class="warn">'+esc(L.outside.replace('{d}',fmtD(te.t)).replace('{a}',fmtD(P.pstart)).replace('{b}',fmtD(P.pend)))+'<\/p>';out.focus();return;}
+ var total=Math.max(num('total'),rent),share=rent/total,shareIns=rent*12/(total*12+num('other'));
+ var r=bcEstimate(P,{rent:rent,svc:Math.min(num('svc'),rent),share:share,shareIns:shareIns,munOld:num('muno'),munNew:num('munn'),
+  schOld:num('scho'),schNew:num('schn'),insOld:num('inso'),insNew:num('insn'),works:num('works'),unitWorks:num('uworks')});
+ var rows=[[L.lBase,r.base],[L.lSvc,r.svc],[L.lMun,r.mun],[L.lSch,r.sch],[L.lIns,r.ins],[L.lWorks,r.works]];
+ var tb=rows.map(function(x){return '<tr><th scope="row">'+esc(x[0])+'<\/th><td>'+money(x[1])+'<\/td><\/tr>';}).join('');
+ out.innerHTML='<p class="estlabel">'+esc(L.estOnly)+'<\/p>'+(P.confirmed?'':'<p class="warn">'+esc(L.unconfirmed)+'<\/p>')+
+  '<table class="est"><tbody>'+tb+'<tr class="tot"><th scope="row">'+esc(L.lInc)+'<\/th><td>'+money(r.inc)+'<\/td><\/tr>'+
+  '<tr><th scope="row">'+esc(L.lNew)+'<\/th><td>'+money(r.newRent)+' ('+(r.pct>0?'+':'')+(r.pct*100).toFixed(2).replace('.',L.dec)+'&nbsp;%)<\/td><\/tr><\/tbody><\/table>'+(r.inc<0?'<p class="warn">'+esc(L.drop)+'<\/p>':'')+
+  '<p class="muted">'+esc(L.shareNote.replace('{s}',(share*100).toFixed(1).replace('.',L.dec)))+'<\/p>';
+ out.focus();}
+Array.prototype.forEach.call(document.querySelectorAll('input[name=kind]'),function(r){r.addEventListener('change',sync);});
+$('go-dates').addEventListener('click',dates);$('go-est').addEventListener('click',estimate);sync();
+})();
+</script></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8" fill="#0b3a39"/><g fill="#e4f1ec"><rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2"/><rect x="6.5" y="17" width="8.5" height="8.5" rx="2"/><rect x="17" y="17" width="8.5" height="8.5" rx="2"/></g><circle cx="21.25" cy="10.75" r="4.6" fill="#f4b740"/></svg><span>Bureau Clair</span></a>
+<p>Des outils clairs pour les travailleurs autonomes du Québec.</p></div>
+<div class="foot-col"><h2>Produits</h2><ul><li><a href="../../produits/">Classeur Excel</a></li><li><a href="../loi-25/">Autovérification Loi&nbsp;25</a></li><li><a href="./">Outil propriétaire</a></li><li><a href="../../articles/">Articles</a></li></ul></div><div class="foot-col"><h2>Bureau Clair</h2><ul><li><a href="../../a-propos/">À propos</a></li><li><a href="../../contact/">Contact</a></li></ul></div><div class="foot-col"><h2>Légal</h2><ul><li><a href="../../confidentialite/">Confidentialité</a></li><li><a href="../../conditions/">Conditions</a></li><li><a href="../../avis/">Avis important</a></li></ul></div>
+</div>
+<div class="foot-bottom"><p>Bureau Clair offre de l'information et des outils d'organisation. Ce n'est pas un avis fiscal, comptable ou juridique.</p><p>&copy; Bureau Clair</p></div>
+</div></footer>
+</body>
+</html>

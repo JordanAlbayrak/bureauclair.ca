@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Notice dates and rent increase estimate (Quebec) | Bureau Clair</title>
+<meta name="description" content="Free tool for Quebec landlords: the notice window to modify a lease and an increase estimate under the TAL method. Nothing is sent by the tool.">
+<link rel="canonical" href="https://www.bureauclair.ca/en/tools/landlord/">
+<link rel="alternate" hreflang="fr" href="https://www.bureauclair.ca/outils/proprietaire/">
+<link rel="alternate" hreflang="en" href="https://www.bureauclair.ca/en/tools/landlord/">
+<link rel="alternate" hreflang="x-default" href="https://www.bureauclair.ca/outils/proprietaire/">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Bureau Clair">
+<meta property="og:title" content="Notice dates and rent increase estimate (Quebec) | Bureau Clair">
+<meta property="og:description" content="Free tool for Quebec landlords: the notice window to modify a lease and an increase estimate under the TAL method. Nothing is sent by the tool.">
+<meta property="og:url" content="https://www.bureauclair.ca/en/tools/landlord/">
+<meta property="og:locale" content="en_CA">
+<meta property="og:locale:alternate" content="fr_CA">
+<meta property="og:image" content="https://www.bureauclair.ca/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="../../../assets/fonts/fraunces-600.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../../../style.css">
+<link rel="icon" href="../../../favicon.ico" sizes="32x32">
+<link rel="icon" href="../../../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../../../apple-touch-icon.png">
+</head>
+<body class="p-landlord">
+<a class="skip" href="#contenu">Skip to content</a>
+<header class="site"><div class="wrap">
+<a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8" fill="#0b3a39"/><g fill="#e4f1ec"><rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2"/><rect x="6.5" y="17" width="8.5" height="8.5" rx="2"/><rect x="17" y="17" width="8.5" height="8.5" rx="2"/></g><circle cx="21.25" cy="10.75" r="4.6" fill="#f4b740"/></svg><span>Bureau Clair</span></a>
+<nav class="main" aria-label="Main navigation"><ul><li><a href="../../products/">Products</a></li><li><a href="../../articles/">Articles</a></li><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></nav>
+<a class="lang" href="../../../outils/proprietaire/" hreflang="fr" lang="fr"><svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.4 2.4 3.5 5.3 3.5 8.5s-1.1 6.1-3.5 8.5c-2.4-2.4-3.5-5.3-3.5-8.5s1.1-6.1 3.5-8.5Z"/></svg><span>Français</span></a>
+</div></header>
+<main id="contenu">
+<div class="page-head"><div class="wrap narrow">
+<p class="kicker">Free tool</p><h1>Notice dates and rent increase estimate</h1>
+</div></div>
+<div class="wrap narrow content prose"><p class="lead">For landlords who manage their own units: find the period in which the tenant must receive the notice of lease modification, then estimate the increase under the Tribunal administratif du logement (TAL) method in force for notices given since 1 January 2026.</p>
+<div class="notice" role="note"><h2>Read before using the tool</h2><p>An information tool, not legal advice. The TAL decides rent when there is a disagreement: the result is an estimate only. Compare with the TAL&#x27;s calculation tool, on its site. Special cases are not covered by this tool: rooms, low-rental housing, cooperatives, buildings under 5 years old (in those last two cases a refusal means the tenant must leave, per Éducaloi).</p><p><strong>Rules and figures reviewed on 2026-12-08 against Québec.ca, the regulation published in the Gazette officielle, and Éducaloi.</strong></p></div>
+<div class="note priv"><p>The amounts and dates you enter are not sent or saved by Bureau Clair: the calculation runs in your browser. As with any web page, the host may log the visit (IP address, date). Do not enter any information about your tenants.</p></div>
+<p class="nojs">JavaScript is turned off: the tool needs JavaScript to calculate. The rules and sources are explained below.</p>
+<form id="landlord" class="jsonly" autocomplete="off" onsubmit="return false">
+<h2>1. Your lease</h2>
+<fieldset class="q"><legend>Lease type</legend><div class="opts"><label><input type="radio" name="kind" value="fixed" checked> Fixed term (for example 1 July to 30 June)</label><label><input type="radio" name="kind" value="ind"> Indefinite term</label></div></fieldset>
+<p class="fld" id="f-start"><label for="start">Lease start</label><input id="start" name="start" type="date" autocomplete="off"></p>
+<p class="fld" id="f-end"><label for="end">Lease end</label><input id="end" name="end" type="date" autocomplete="off"></p>
+<p class="fld" id="f-chg"><label for="chg">Planned date of the change</label><input id="chg" name="chg" type="date" autocomplete="off"></p>
+<p class="actions"><button type="button" class="btn" id="go-dates">Find the notice window</button></p>
+<div id="out-dates" class="results" tabindex="-1" aria-live="polite"></div>
+<h2>2. Increase estimate (optional)</h2><p class="muted">Yearly amounts for the building. Leave blank what does not apply.</p>
+<p class="fld" id="f-rent"><label for="rent">Current monthly rent of the unit</label><input id="rent" name="rent" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-total"><label for="total">Total monthly rents of the building, including vacant units, units you occupy and commercial space (blank if a single unit)</label><input id="total" name="total" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-other"><label for="other">Other yearly income of the building (parking, laundry; optional)</label><input id="other" name="other" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-svc"><label for="svc">Part of rent for personal services (seniors&#x27; residences only)</label><input id="svc" name="svc" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-muno"><label for="muno">Municipal taxes, previous year</label><input id="muno" name="muno" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-munn"><label for="munn">Municipal taxes, current year</label><input id="munn" name="munn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-scho"><label for="scho">School taxes, previous year</label><input id="scho" name="scho" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-schn"><label for="schn">School taxes, current year</label><input id="schn" name="schn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-inso"><label for="inso">Building insurance, previous year</label><input id="inso" name="inso" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-insn"><label for="insn">Building insurance, current year</label><input id="insn" name="insn" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-works"><label for="works">Major works for the whole building (cost after public aid)</label><input id="works" name="works" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="fld" id="f-uworks"><label for="uworks">Major works for this unit only (after aid)</label><input id="uworks" name="uworks" type="text" inputmode="decimal" autocomplete="off"></p>
+<p class="actions"><button type="button" class="btn" id="go-est">Estimate the increase</button></p>
+<div id="out-est" class="results" tabindex="-1" aria-live="polite"></div>
+</form>
+<h2>How the calculation works</h2><ul class="list" role="list"><li>Notice window (received by the tenant): lease of 12 months or more, 3 to 6 months before the end; under 12 months, 1 to 2 months before the end; indefinite term, 1 to 2 months before the change. When month counting can vary by a day, the tool keeps the narrower period.</li><li>The tenant has one month after receiving the notice to accept, refuse in writing or announce they are leaving; silence counts as acceptance. After a refusal, the landlord has one month to apply to the TAL.</li><li>The notice must be in writing, state the new rent and other conditions, and carry the prescribed wording on the tenant&#x27;s choices and one-month deadline. Use the TAL&#x27;s model notice.</li><li>Estimate: base percentage on the rent (excluding personal services), a separate rate for personal services, for municipal taxes, school taxes and insurance, each on its own: a rise counts only for the part above the base percentage, a drop counts in full and lowers the rent (as in the TAL calculation tool), and 5% a year of the cost of major works after public aid. The unit&#x27;s share follows its rent in the building total (other income counts for insurance only, as in the TAL tool). The new rent is rounded to the dollar, as in the TAL tool. For an indefinite lease, confirm with the TAL which percentage period applies.</li></ul>
+<h2>Sources</h2><p class="muted src"><a href="https://www.quebec.ca/nouvelles/actualites/details/le-calcul-de-lajustement-des-loyers-en-2026-68053" rel="noopener noreferrer">Québec.ca: rent adjustment calculation in 2026 (French)</a> | <a href="https://www.publicationsduquebec.gouv.qc.ca/fileadmin/gazette/pdf_encrypte/lois_reglements/2025F/86904.pdf" rel="noopener noreferrer">Regulation amending the Regulation respecting the criteria for the fixing of rent, Gazette officielle du Québec, 17 December 2025 (PDF, French)</a> | <a href="https://www.quebec.ca/nouvelles/actualites/details/pourcentages-applicables-2026-quelques-precisions-importantes-68210" rel="noopener noreferrer">Québec.ca: 2026 percentages, some clarifications (French)</a> | <a href="https://cdn-contenu.quebec.ca/cdn-contenu/gouvernement/MCE/dossiers-soumis-conseil-ministres/25-26/2025-0143_air.pdf" rel="noopener noreferrer">Regulatory impact analysis (July 2025 draft, PDF, French)</a> | <a href="https://educaloi.qc.ca/capsules/le-renouvellement-de-bail-et-la-hausse-de-loyer" rel="noopener noreferrer">Éducaloi: lease renewal and rent increase (French)</a> | <a href="https://educaloi.qc.ca/actualites-juridiques/augmentation-de-loyer-que-faut-il-verifier/" rel="noopener noreferrer">Éducaloi: rent increase, what to check (French)</a> | <a href="https://www.legisquebec.gouv.qc.ca/fr/document/lc/CCQ-1991" rel="noopener noreferrer">Civil Code of Québec (arts. 1942 to 1947), LégisQuébec</a> | <a href="https://www.tal.gouv.qc.ca/fr/calcul-pour-l-augmentation-de-loyer" rel="noopener noreferrer">Tribunal administratif du logement: 2026 calculation tool (French)</a> | <a href="https://www.tal.gouv.qc.ca/fr/modeles-d-avis" rel="noopener noreferrer">Tribunal administratif du logement: model notices (French)</a></p>
+<h2>For the landlord&#x27;s whole year</h2><p>Our Excel landlord workbook, planned for January 2027, will bring these dates, the estimate, a rent ledger, expenses by T776 line and an RL-31 checklist together in a file that stays on your computer.</p>
+<p><a href="app/">See the landlord app in preparation, with a demo</a></p>
+<p><a href="../../products/">Back to products</a></p>
+<script>
+function bcD(s){var p=s.split('-');return new Date(Date.UTC(+p[0],+p[1]-1,+p[2]));}
+function bcS(d){return d.toISOString().slice(0,10);}
+function bcAddDays(d,n){return new Date(d.getTime()+n*86400000);}
+function bcEdate(d,n){var y=d.getUTCFullYear(),m=d.getUTCMonth()+n,day=d.getUTCDate();
+ var ty=y+Math.floor(m/12),tm=((m%12)+12)%12,last=new Date(Date.UTC(ty,tm+1,0)).getUTCDate();
+ return new Date(Date.UTC(ty,tm,Math.min(day,last)));}
+function bcCase(kind,start,end){ // kind: "fixed" or "ind"
+ if(kind==="ind")return "ind";
+ if(!start||!end)return null;var s=bcD(start),e=bcD(end);if(e<s)return null;
+ return bcAddDays(bcEdate(s,12),-1)<=e?"12":"lt12";}
+function bcWindow(P,c,takes){ // takes = day the change takes effect
+ var mm=P.months[c],t=bcD(takes),e=bcAddDays(t,-1);
+ var a=bcEdate(e,-mm[0]),b=bcEdate(t,-mm[0]);var lo=a>b?a:b;
+ var x=bcEdate(e,-mm[1]),y=bcAddDays(bcEdate(t,-mm[1]),-1);var hi=x<y?x:y;
+ return {from:bcS(lo),by:bcS(hi)};}
+function bcInPeriod(P,takes){return takes>=P.pstart&&takes<=P.pend;}
+function bcR2(v){return (v<0?-1:1)*Math.round((Math.abs(v)+1e-9)*100)/100;}
+function bcLine(P,o,n){return n<o?n-o:Math.max(0,n-o*(1+P.base));} // a drop counts in full; a rise counts above the base only
+function bcEstimate(P,i){ // i: rent, svc, share (taxes, works), shareIns (insurance), mun/school/ins Old+New, works, unitWorks
+ var base=bcR2((i.rent-i.svc)*P.base),svc=bcR2(i.svc*P.svc);
+ var mun=bcR2(bcLine(P,i.munOld,i.munNew)*i.share/12),sch=bcR2(bcLine(P,i.schOld,i.schNew)*i.share/12);
+ var ins=bcR2(bcLine(P,i.insOld,i.insNew)*i.shareIns/12);
+ var wk=bcR2(i.works*i.share*P.works/12)+bcR2(i.unitWorks*P.works/12);
+ var inc=bcR2(base+svc+mun+sch+ins+wk),newRent=Math.round(i.rent+inc);
+ return {base:base,svc:svc,mun:mun,sch:sch,ins:ins,works:bcR2(wk),inc:inc,newRent:newRent,pct:i.rent>0?(newRent-i.rent)/i.rent:0};}
+
+(function(){
+var P={"base":0.031,"svc":0.067,"works":0.05,"pstart":"2026-04-02","pend":"2027-04-01","confirmed":false,"months":{"12":[6,3],"lt12":[2,1],"ind":[2,1]},"answer":1,"tal":1},L={"locale":"en-CA","dec":".","datesMissing":"Enter the lease dates (the end must come after the start), or the planned change date for an indefinite lease.","rentMissing":"Enter the current monthly rent.","casePrefix":"Lease:","cases":{"12":"12 months or more","lt12":"under 12 months","ind":"indefinite term"},"from":"The tenant should receive the notice between","to":"and","today":"Today:","early":"too early","open":"the window is open","passed":"the window has passed (check with the TAL what this means for you)","cautious":"Cautious window: the written notice should reach the tenant within this period. Allow for delivery time, do not wait for the last date, and keep proof of the date received.","answer":"The tenant has one month after receiving the notice to accept, refuse in writing or announce they are leaving; silence counts as acceptance (per Éducaloi).","content":"The notice must be in writing, state the new rent and other conditions, and carry the prescribed wording on the tenant's choices (TAL model notice). A notice given outside the window is not always without effect, but the risk is yours: ask the TAL or a lawyer.","refusal":"If they refuse, you have one month after receiving the refusal to apply to the TAL; otherwise the lease renews on the same terms (per Éducaloi).","outside":"The change takes effect on {d}. This tool does not yet have the percentages for that period (the ones it has cover leases starting {a} to {b}). In 2026 the TAL published them on 19 January: check its site before sending a notice, because the notice must state the new rent.","estOnly":"ESTIMATE ONLY, THE TRIBUNAL DECIDES.","unconfirmed":"Percentages published by the TAL on 19 January 2026 for leases starting 2 April 2026 to 1 April 2027.","lBase":"Base percentage","lSvc":"Personal services","lMun":"Municipal taxes","lSch":"School taxes","lIns":"Insurance","drop":"The result is a decrease: check your amounts with the TAL calculation tool.","lWorks":"Major works","lInc":"Estimated monthly change","lNew":"Estimated new rent (rounded to the dollar)","shareNote":"Unit's share of the building: {s}% (by rent)."};document.documentElement.className+=' js';
+function $(id){return document.getElementById(id);}
+function num(id){var v=($(id).value||'').replace(/\s/g,'').replace(',','.');var n=parseFloat(v);return isFinite(n)&&n>=0?n:0;}
+function money(n){return n.toLocaleString(L.locale,{style:'currency',currency:'CAD'});}
+function fmtD(s){var d=bcD(s),t=d.toLocaleDateString(L.locale,{timeZone:'UTC',year:'numeric',month:'long',day:'numeric'});return L.locale.slice(0,2)==='fr'?t.replace(/^1 /,'1er '):t;}
+function today(){var n=new Date();return bcS(new Date(Date.UTC(n.getFullYear(),n.getMonth(),n.getDate())));}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});}
+function kind(){return document.querySelector('input[name=kind]:checked').value;}
+function sync(){var k=kind();$('f-end').hidden=k!=='fixed';$('f-start').hidden=k!=='fixed';$('f-chg').hidden=k!=='ind';}
+function takesEffect(){var k=kind();
+ if(k==='ind'){var c=$('chg').value;return c?{c:'ind',t:c}:null;}
+ var s=$('start').value,e=$('end').value,c=bcCase('fixed',s,e);if(!c)return null;
+ return {c:c,t:bcS(bcAddDays(bcD(e),1))};}
+function dates(){var out=$('out-dates'),te=takesEffect();
+ if(!te){out.innerHTML='<p class="warn">'+esc(L.datesMissing)+'<\/p>';out.focus();return;}
+ var w=bcWindow(P,te.c,te.t),t=today(),st=t<w.from?L.early:(t<=w.by?L.open:L.passed);
+ out.innerHTML='<h3>'+esc(L.casePrefix)+' '+esc(L.cases[te.c])+'<\/h3>'+
+  '<p class="big">'+esc(L.from)+' <strong>'+fmtD(w.from)+'<\/strong> '+esc(L.to)+' <strong>'+fmtD(w.by)+'<\/strong><\/p>'+
+  '<p>'+esc(L.today)+' <strong>'+esc(st)+'<\/strong><\/p>'+
+  '<ul class="list" role="list"><li>'+esc(L.cautious)+'<\/li><li>'+esc(L.answer)+'<\/li><li>'+esc(L.refusal)+'<\/li><li>'+esc(L.content)+'<\/li><\/ul>';
+ out.focus();}
+function estimate(){var out=$('out-est'),te=takesEffect();
+ var rent=num('rent');if(!rent){out.innerHTML='<p class="warn">'+esc(L.rentMissing)+'<\/p>';out.focus();return;}
+ if(!te){out.innerHTML='<p class="warn">'+esc(L.datesMissing)+'<\/p>';out.focus();return;}
+ if(!bcInPeriod(P,te.t)){out.innerHTML='<p class="warn">'+esc(L.outside.replace('{d}',fmtD(te.t)).replace('{a}',fmtD(P.pstart)).replace('{b}',fmtD(P.pend)))+'<\/p>';out.focus();return;}
+ var total=Math.max(num('total'),rent),share=rent/total,shareIns=rent*12/(total*12+num('other'));
+ var r=bcEstimate(P,{rent:rent,svc:Math.min(num('svc'),rent),share:share,shareIns:shareIns,munOld:num('muno'),munNew:num('munn'),
+  schOld:num('scho'),schNew:num('schn'),insOld:num('inso'),insNew:num('insn'),works:num('works'),unitWorks:num('uworks')});
+ var rows=[[L.lBase,r.base],[L.lSvc,r.svc],[L.lMun,r.mun],[L.lSch,r.sch],[L.lIns,r.ins],[L.lWorks,r.works]];
+ var tb=rows.map(function(x){return '<tr><th scope="row">'+esc(x[0])+'<\/th><td>'+money(x[1])+'<\/td><\/tr>';}).join('');
+ out.innerHTML='<p class="estlabel">'+esc(L.estOnly)+'<\/p>'+(P.confirmed?'':'<p class="warn">'+esc(L.unconfirmed)+'<\/p>')+
+  '<table class="est"><tbody>'+tb+'<tr class="tot"><th scope="row">'+esc(L.lInc)+'<\/th><td>'+money(r.inc)+'<\/td><\/tr>'+
+  '<tr><th scope="row">'+esc(L.lNew)+'<\/th><td>'+money(r.newRent)+' ('+(r.pct>0?'+':'')+(r.pct*100).toFixed(2).replace('.',L.dec)+'&nbsp;%)<\/td><\/tr><\/tbody><\/table>'+(r.inc<0?'<p class="warn">'+esc(L.drop)+'<\/p>':'')+
+  '<p class="muted">'+esc(L.shareNote.replace('{s}',(share*100).toFixed(1).replace('.',L.dec)))+'<\/p>';
+ out.focus();}
+Array.prototype.forEach.call(document.querySelectorAll('input[name=kind]'),function(r){r.addEventListener('change',sync);});
+$('go-dates').addEventListener('click',dates);$('go-est').addEventListener('click',estimate);sync();
+})();
+</script></div>
+</main>
+<footer class="site"><div class="wrap">
+<div class="foot-grid">
+<div class="foot-brand"><a class="brand" href="../../"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect class="bg" width="32" height="32" rx="8" fill="#0b3a39"/><g fill="#e4f1ec"><rect x="6.5" y="6.5" width="8.5" height="8.5" rx="2"/><rect x="6.5" y="17" width="8.5" height="8.5" rx="2"/><rect x="17" y="17" width="8.5" height="8.5" rx="2"/></g><circle cx="21.25" cy="10.75" r="4.6" fill="#f4b740"/></svg><span>Bureau Clair</span></a>
+<p>Clear tools for Quebec self-employed workers.</p></div>
+<div class="foot-col"><h2>Products</h2><ul><li><a href="../../products/">Excel workbook</a></li><li><a href="../law-25/">Law&nbsp;25 self-check</a></li><li><a href="./">Landlord tool</a></li><li><a href="../../articles/">Articles</a></li></ul></div><div class="foot-col"><h2>Bureau Clair</h2><ul><li><a href="../../about/">About</a></li><li><a href="../../contact/">Contact</a></li></ul></div><div class="foot-col"><h2>Legal</h2><ul><li><a href="../../privacy/">Privacy</a></li><li><a href="../../terms/">Terms</a></li><li><a href="../../notice/">Important notice</a></li></ul></div>
+</div>
+<div class="foot-bottom"><p>Bureau Clair provides information and organizing tools. It is not tax, accounting or legal advice.</p><p>&copy; Bureau Clair</p></div>
+</div></footer>
+</body>
+</html>
