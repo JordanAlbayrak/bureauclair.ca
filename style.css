@@ -294,3 +294,32 @@ table.est td{text-align:right;font-variant-numeric:tabular-nums}table.est tr.tot
 .nl .consent input{margin-top:.3rem;width:1.15rem;height:1.15rem;flex:none;accent-color:var(--pine-700)}
 .nl button.btn{border:0;font:inherit;font-weight:600;cursor:pointer}
 .nl fieldset[disabled]{opacity:.6}
+.aud ul{display:flex;flex-wrap:wrap;gap:.6rem;margin:0 0 .5rem;padding:0;list-style:none}
+.aud a{display:inline-flex;align-items:center;min-height:2.75rem;padding:.45rem 1.1rem;border:1px solid var(--line-2);border-radius:999px;background:var(--card);color:var(--pine-800);font-weight:600;text-decoration:none}
+.aud a:hover{background:var(--mint-50);border-color:var(--pine-700);color:var(--pine-900)}
+.hub-group{margin:2.5rem 0 0}
+.hub-group>h2{margin:0 0 1.1rem;scroll-margin-top:6rem}
+.hub-group .feature{margin:0 0 1.25rem}
+.hub-group .cards{margin:0;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr))}
+.card-meta{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem .6rem;margin:0 0 .65rem}
+.card-meta .kind{color:var(--ink-2);font-size:.78rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase}
+.status{display:inline-block;padding:.12rem .65rem;border-radius:999px;background:var(--mint-100);color:var(--pine-800);font-size:.8rem;font-weight:700;letter-spacing:0;text-transform:none}
+.status.s-demo,.status.s-prep{background:var(--sun-100);color:var(--sun-800)}
+.card .pline{margin:0 0 .55rem;font-family:var(--serif);font-size:1.2rem;font-weight:600;color:var(--pine-900)}
+.card .pline.terms{font-family:var(--sans);font-size:.95rem;font-weight:700;color:var(--sun-800)}
+.card .limit{color:var(--ink-2);font-size:.92rem}
+.card.prep{border:1px dashed var(--line-2);box-shadow:none}
+.feat-t{font-size:1.6rem;margin:0 0 .4rem}
+.feature .price{font-size:1.7rem}
+.nl-strip{margin:2.5rem 0 0;padding:1.1rem 1.35rem;border:1px dashed var(--line-2);border-radius:var(--radius);background:var(--mint-50)}
+.nl-strip p{margin:0 0 .35rem}
+.nl-strip p:last-child{margin:0;color:var(--ink-2);font-size:.95rem}
+.nl-strip .status{margin-left:.35rem}
+.door{margin:1.5rem 0 0;color:var(--mint-200)}
+.door a{color:var(--sun-400);font-weight:600;text-underline-offset:3px}
+.door a:hover{color:#fff}
+.door .i{vertical-align:-.15em}
+.page-head.compact{padding:2.1rem 0 1.9rem}
+.page-head.compact::after{display:none}
+@media (max-width:52rem){.page-head.compact{padding:1.5rem 0 1.35rem}}
+footer.site .foot-bottom a{text-decoration:underline;text-underline-offset:3px}
